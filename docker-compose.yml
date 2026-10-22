@@ -11,7 +11,7 @@ services:
     environment:
       - MYSQL_IP=localhost
     healthcheck:
-      test: mysql -u ${MYSQL_USER} -p'${MYSQL_PASSWORD}' opensips -e 'SHOW TABLES LIKE "location"' 2>&1 | grep -q location
+      test: mysql -h ${MYSQL_IP} -P ${MYSQL_PORT} -u ${MYSQL_USER} -p'${MYSQL_PASSWORD}' opensips -e 'SHOW TABLES LIKE "location"' 2>&1 | grep -q location
       interval: 10s
       timeout: 1s
       retries: 5
